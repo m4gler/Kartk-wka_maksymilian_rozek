@@ -1,7 +1,6 @@
-name: CI
-
 on:
   push:
+  pull_request:
 
 jobs:
   lint:
@@ -22,5 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - run: npm install
       - run: npm test
